@@ -38,7 +38,7 @@ export default function NewPostForm({ categories }: { categories: Category[] }) 
       </select>
       <RichTextEditor key={editorKey} name="body" />
       <div className="flex items-center justify-between mt-2">
-        <DirectFileInput name="photo" kind="image" accept="image/*" className="text-xs" />
+        <DirectFileInput name="attachment" kind="media" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.odt" className="text-xs" />
         <button
           type="submit"
           disabled={pending}

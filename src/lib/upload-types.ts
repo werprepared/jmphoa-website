@@ -13,10 +13,13 @@ export const ALLOWED_DOC_TYPES = [
 
 export const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 
-export type UploadKind = "document" | "image";
+/** "media" accepts either a picture or a document (used where a post can carry one attachment of either kind). */
+export type UploadKind = "document" | "image" | "media";
 
 export function allowedTypesFor(kind: UploadKind) {
-  return kind === "image" ? ALLOWED_IMAGE_TYPES : ALLOWED_DOC_TYPES;
+  if (kind === "image") return ALLOWED_IMAGE_TYPES;
+  if (kind === "media") return [...new Set([...ALLOWED_DOC_TYPES, ...ALLOWED_IMAGE_TYPES])];
+  return ALLOWED_DOC_TYPES;
 }
 
 /** Largest file accepted when the browser uploads straight to Blob (it never passes through a function). */

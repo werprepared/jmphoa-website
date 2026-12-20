@@ -19,15 +19,22 @@ export async function createPostAction(_prev: PostState, formData: FormData): Pr
   if (!category) return { error: "Please choose a valid category." };
 
   let imageUrl: string | undefined;
+  let fileUrl: string | undefined;
+  let fileName: string | undefined;
   try {
-    const [photo] = await readUploads(formData, "photo", "image");
-    imageUrl = photo?.url;
+    const [attachment] = await readUploads(formData, "attachment", "media");
+    if (attachment?.type.startsWith("image/")) {
+      imageUrl = attachment.url;
+    } else if (attachment) {
+      fileUrl = attachment.url;
+      fileName = attachment.name;
+    }
   } catch (err) {
     if (err instanceof UploadError) return { error: err.message };
     throw err;
   }
 
-  await prisma.communityPost.create({ data: { authorId: user.id, categoryId, body, imageUrl } });
+  await prisma.communityPost.create({ data: { authorId: user.id, categoryId, body, imageUrl, fileUrl, fileName } });
   revalidatePath("/members/community");
 }
 

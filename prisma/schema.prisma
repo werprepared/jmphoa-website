@@ -253,6 +253,8 @@ model CommunityPost {
   category   CommunityCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   body       String
   imageUrl   String?
+  fileUrl    String?
+  fileName   String?
   createdAt  DateTime           @default(now())
   comments   CommunityComment[]
 }

@@ -14,6 +14,8 @@ type Post = {
   id: string;
   body: string;
   imageUrl: string | null;
+  fileUrl: string | null;
+  fileName: string | null;
   categoryId: string | null;
   comments: Comment[];
 };
@@ -132,6 +134,16 @@ export default function PostCard({
           {post.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={post.imageUrl} alt="" className="mt-3 rounded-lg max-h-96 object-cover" />
+          )}
+          {post.fileUrl && (
+            <a
+              href={post.fileUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex items-center gap-2 border border-border rounded-lg px-3 py-2 text-sm text-primary hover:border-primary hover:underline"
+            >
+              <span aria-hidden>📎</span> {post.fileName || "Attachment"}
+            </a>
           )}
         </>
       )}

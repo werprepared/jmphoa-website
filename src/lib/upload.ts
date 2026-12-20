@@ -65,6 +65,10 @@ export function saveDocument(file: File) {
   return saveFile(file, ALLOWED_DOC_TYPES);
 }
 
+function saveMedia(file: File) {
+  return saveFile(file, allowedTypesFor("media"));
+}
+
 export type UploadedFile = { url: string; name: string; type: string };
 
 /**
@@ -89,7 +93,7 @@ export async function readUploads(formData: FormData, field: string, kind: Uploa
 
   for (const file of formData.getAll(field)) {
     if (!(file instanceof File) || file.size === 0) continue;
-    const url = await (kind === "image" ? saveImage(file) : saveDocument(file));
+    const url = await (kind === "image" ? saveImage(file) : kind === "media" ? saveMedia(file) : saveDocument(file));
     results.push({ url, name: file.name, type: resolveFileType(file.name, file.type) });
   }
   return results;
