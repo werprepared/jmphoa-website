@@ -9,7 +9,8 @@ export const dynamic = "force-dynamic";
 
 export default async function FaqAdminPage() {
   await requireRole("ADMIN");
-  const faqs = await prisma.faqItem.findMany({ orderBy: { sortOrder: "asc" } });
+  // Newest first, matching the member page: cuid ids start with their creation time.
+  const faqs = await prisma.faqItem.findMany({ orderBy: { id: "desc" } });
 
   return (
     <div className="space-y-6">
