@@ -1,3 +1,4 @@
+import { newestFirst } from "@/lib/document-order";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import PageHeader from "@/components/PageHeader";
@@ -39,7 +40,6 @@ export default async function DocumentsPage({
     }),
     prisma.document.findMany({
       where: { folderId: folderId ?? null },
-      orderBy: { title: "asc" },
       include: { uploadedBy: true },
     }),
     getBreadcrumb(folderId ?? null),
@@ -82,7 +82,7 @@ export default async function DocumentsPage({
           subfolders.length === 0 && <p className="text-muted">No documents here yet.</p>
         ) : (
           <ul className="divide-y divide-border border border-border rounded-lg overflow-hidden">
-            {documents.map((d) => (
+            {newestFirst(documents).map((d) => (
               <li key={d.id} className="flex items-center justify-between px-4 py-3 bg-card">
                 <div>
                   <a href={d.fileUrl} target="_blank" rel="noreferrer" className="font-medium text-navy hover:underline">

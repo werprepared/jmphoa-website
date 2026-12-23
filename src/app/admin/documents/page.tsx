@@ -1,3 +1,4 @@
+import { newestFirst } from "@/lib/document-order";
 import Link from "next/link";
 import { requireApprovedUser } from "@/lib/authz";
 import { prisma } from "@/lib/prisma";
@@ -28,7 +29,6 @@ export default async function AdminDocumentsPage({
     prisma.folder.findMany({ where: { parentId: folderId ?? null, category }, orderBy: { name: "asc" } }),
     prisma.document.findMany({
       where: { folderId: folderId ?? null, category },
-      orderBy: { title: "asc" },
     }),
     prisma.folder.findMany({
       where: { category, linkUrl: null },
@@ -106,7 +106,7 @@ export default async function AdminDocumentsPage({
 
       {documents.length > 0 && (
         <ul className="divide-y divide-border border border-border rounded-lg overflow-hidden mb-8">
-          {documents.map((d) => (
+          {newestFirst(documents).map((d) => (
             <DocumentRow key={d.id} id={d.id} title={d.title} fileUrl={d.fileUrl} createdAt={d.createdAt} />
           ))}
         </ul>
