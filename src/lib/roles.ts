@@ -62,7 +62,10 @@ export function uploadableCategoriesForRole(roles?: Role[] | null): DocCategory[
   if (roles.includes("ADMIN")) return ["HOA_GENERAL", "BOARD", "COMMITTEE_ARCH", "COMMITTEE_SOCIAL", "COMMITTEE_LANDSCAPE"];
 
   const categories = new Set<DocCategory>();
-  if (roles.includes("BOARD_MEMBER")) categories.add("BOARD");
+  if (roles.includes("BOARD_MEMBER")) {
+    categories.add("HOA_GENERAL");
+    categories.add("BOARD");
+  }
   if (roles.includes("COMMITTEE_ARCH")) categories.add("COMMITTEE_ARCH");
   if (roles.includes("COMMITTEE_SOCIAL")) categories.add("COMMITTEE_SOCIAL");
   if (roles.includes("COMMITTEE_LANDSCAPE")) categories.add("COMMITTEE_LANDSCAPE");
