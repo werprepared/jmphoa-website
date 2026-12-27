@@ -57,6 +57,23 @@ export function lastNameSortKey(fullName: string): string {
   return `${last.toLowerCase()} ${first.toLowerCase()}`;
 }
 
+const STREET_WORDS: Record<string, string> = { drive: "dr", court: "ct", boulevard: "blvd", street: "st", avenue: "ave", lane: "ln", road: "rd", circle: "cir" };
+
+/**
+ * Sort key so addresses order by street, then house number, whatever way they were typed
+ * ("429 Vadnais lake dr", "429 VLD"). Addresses with no street name sort last.
+ */
+export function addressSortKey(address: string | null | undefined): string {
+  const cleaned = (address ?? "").toLowerCase().replace(/[.,#]/g, " ").replace(/\s+/g, " ").trim();
+  const [, number = "", rest = cleaned] = cleaned.match(/^(\d+)\s*(.*)$/) ?? [];
+  const street = rest
+    .replace(/\bvld\b/, "vadnais lake dr")
+    .split(" ")
+    .map((word) => STREET_WORDS[word] ?? word)
+    .join(" ");
+  return `${street ? 0 : 1}|${street}|${number.padStart(6, "0")}`;
+}
+
 /** Formats a 10-digit US phone number as xxx-xxx-xxxx. Anything else is returned unchanged. */
 export function formatPhone(phone: string | null | undefined): string | null {
   if (!phone) return null;

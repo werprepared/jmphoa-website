@@ -1,7 +1,7 @@
 import PageHeader from "@/components/PageHeader";
 import { requireApprovedUser } from "@/lib/authz";
 import { prisma } from "@/lib/prisma";
-import { lastFirst, lastNameSortKey } from "@/lib/format";
+import { addressSortKey, lastFirst, lastNameSortKey } from "@/lib/format";
 import DirectoryList from "./DirectoryList";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +24,7 @@ export default async function DirectoryPage() {
       address: u.profile?.address || null,
       photoUrl: u.profile?.photoUrl || null,
       sortKey: lastNameSortKey(u.name),
+      addressKey: addressSortKey(u.profile?.address),
     }))
     .sort((a, b) => a.sortKey.localeCompare(b.sortKey));
 
